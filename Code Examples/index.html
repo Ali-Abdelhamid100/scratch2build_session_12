@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FCAI Activity Portal — Session 12 Reference Walkthrough</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../block-1/styles.css" />
+    <script src="api-reference.js" defer></script>
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a href="#main" class="brand">
+          <span class="brand-name">FCAI</span>
+          <span class="brand-sub">Activity Portal · Pre-Lab Reference</span>
+        </a>
+        <nav class="site-nav" aria-label="Reference navigation">
+          <ul>
+            <li><a href="#controls">Controls</a></li>
+            <li><a href="#feed">Live Feed</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="wrap">
+      <section class="hero">
+        <h1>Defensive <span class="accent">fetch()</span> walkthrough</h1>
+        <p class="lede">
+          Watch-only instructor trace demonstrating two-stage
+          <code>await</code>, <code>response.ok</code> guards, and DevTools
+          Network states.
+        </p>
+      </section>
+
+      <section
+        id="controls"
+        class="toolbar"
+        aria-label="Reference demo controls"
+      >
+        <div class="toolbar-inner">
+          <button
+            type="button"
+            class="btn btn-primary"
+            id="btn-load-valid"
+            data-url="https://jsonplaceholder.typicode.com/posts?_limit=3"
+          >
+            Load Valid Feed (200 OK)
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-secondary"
+            id="btn-load-404"
+            data-url="https://jsonplaceholder.typicode.com/bad-endpoint-404"
+          >
+            Simulate Broken Route (404)
+          </button>
+
+          <p class="counter" id="status-banner" aria-live="polite">
+            State: IDLE
+          </p>
+        </div>
+      </section>
+
+      <section id="feed" class="section" aria-labelledby="feed-heading">
+        <div class="section-head">
+          <h2 id="feed-heading">Reference feed output</h2>
+          <span class="eyebrow">reference/api-reference.js</span>
+        </div>
+
+        <div id="feed-container" class="events-grid"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>FCAI E-Club · Scratch2Build Academy</span>
+        <span>Watch-Only Reference Harness</span>
+      </div>
+    </footer>
+  </body>
+</html>

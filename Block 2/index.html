@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      FCAI Activity Portal — Block 2 Resilient UX &amp; Service Layer
+    </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="capstone-api-service.js" defer></script>
+    <script src="extension-ui.js" defer></script>
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a href="#main" class="brand">
+          <span class="brand-name">FCAI</span>
+          <span class="brand-sub">Activity Portal · Block 2 Extension</span>
+        </a>
+        <nav class="site-nav" aria-label="Block 2 navigation">
+          <ul>
+            <li><a href="#feed">Resilient Feed</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="wrap">
+      <section class="hero">
+        <h1>
+          Resilient <span class="accent">UX</span> &amp; Capstone service layer
+        </h1>
+        <p class="lede">
+          Test loading spinners with <code>finally</code> cleanup and
+          non-blocking error toasts under Chrome DevTools
+          <strong>Slow 3G</strong> and <strong>Offline</strong> presets.
+        </p>
+      </section>
+
+      <section class="toolbar" aria-label="Extension test controls">
+        <div class="toolbar-inner">
+          <button type="button" class="btn btn-primary" id="btn-load-feed">
+            Load Feed (Slow 3G Test)
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-secondary"
+            id="btn-trigger-error"
+          >
+            Trigger 404 Toast
+          </button>
+
+          <p class="counter" id="status-text" aria-live="polite">Ready</p>
+        </div>
+      </section>
+
+      <section id="feed" class="section" aria-labelledby="feed-heading">
+        <div class="section-head">
+          <h2 id="feed-heading">Portal feed</h2>
+          <span class="eyebrow">block-2/extension-ui.js</span>
+        </div>
+
+        <div class="feed-shell">
+          <div
+            id="spinner-overlay"
+            class="spinner-overlay"
+            hidden
+            aria-live="polite"
+          >
+            <div class="spinner" aria-hidden="true"></div>
+            <span>Fetching live records...</span>
+          </div>
+
+          <div id="cards-grid" class="events-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Non-Blocking Auto-Dismissing Error Toast -->
+    <div
+      id="error-toast"
+      class="error-toast"
+      role="alert"
+      aria-live="assertive"
+      hidden
+    ></div>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>FCAI E-Club · Scratch2Build Academy</span>
+        <span>Track A: extension-ui.js · Track B: capstone-api-service.js</span>
+      </div>
+    </footer>
+  </body>
+</html>

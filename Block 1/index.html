@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FCAI Activity Portal — Block 1 REST Feed</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="starter.js" defer></script>
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a href="#main" class="brand">
+          <span class="brand-name">FCAI</span>
+          <span class="brand-sub">Activity Portal · Block 1 Lab</span>
+        </a>
+        <nav class="site-nav" aria-label="Portal navigation">
+          <ul>
+            <li><a href="#feed">Announcements</a></li>
+            <li><a href="#instructions">Checklist</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="wrap">
+      <section class="hero">
+        <h1>
+          Campus announcements <span class="accent">&amp;</span> events feed
+        </h1>
+        <p class="lede">
+          Connect this portal view to a live REST endpoint using defensive
+          <code>async/await</code>, HTTP status validation, and structured error
+          handling.
+        </p>
+      </section>
+
+      <section class="toolbar" aria-label="Feed actions">
+        <div class="toolbar-inner">
+          <button type="button" class="btn btn-primary" id="btn-refresh">
+            Load Portal Feed
+          </button>
+
+          <button type="button" class="btn btn-secondary" id="btn-test-404">
+            Test 404 Guard
+          </button>
+
+          <p class="counter" id="status-bar" aria-live="polite">State: IDLE</p>
+        </div>
+      </section>
+
+      <section id="feed" class="section" aria-labelledby="feed-heading">
+        <div class="section-head">
+          <h2 id="feed-heading">Latest portal items</h2>
+          <span class="eyebrow">block-1/portal-api.js</span>
+        </div>
+
+        <div id="cards-container" class="events-grid">
+          <div class="empty-state" style="grid-column: 1 / -1">
+            <p class="empty-title">Feed not loaded yet</p>
+            <p>
+              Click "Load Portal Feed" after implementing fetchPortalFeed(url)
+              in block-1/portal-api.js.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>FCAI E-Club · Scratch2Build Web Track</span>
+        <span>Copy starter.js → portal-api.js</span>
+      </div>
+    </footer>
+  </body>
+</html>
